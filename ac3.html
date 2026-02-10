@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form Validation</title>
+    <style>
+        /* CSS Step 2: Form styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px; /* Requirement: 400px, centered */
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Requirements Box */
+        .requirements {
+            background-color: #e7f3ff;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: #0056b3;
+            font-size: 0.85rem;
+        }
+
+        .requirements h4 {
+            margin: 0 0 8px 0;
+            font-weight: bold;
+        }
+
+        .requirements ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px; /* Requirement: padding */
+            border: 2px solid #ddd; /* Requirement: border */
+            border-radius: 8px; /* Requirement: border-radius */
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Requirement: .error class */
+        input.error {
+            border-color: #ff4d4d;
+            background-color: #ffe0e0;
+        }
+
+        /* Requirement: .valid class */
+        input.valid {
+            border-color: #28a745;
+            background-color: #e0ffe0;
+        }
+
+        /* Requirement: .error-message */
+        .error-message {
+            color: #d93025;
+            font-size: 0.75rem; /* Requirement: font-size: small */
+            display: none; /* Requirement: initially hidden */
+            margin-top: 4px;
+        }
+
+        /* Requirement: .error-message.show */
+        .error-message.show {
+            display: block;
+        }
+
+        .valid-icon {
+            color: #28a745;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        input.valid + .error-message + .valid-icon {
+            display: block;
+        }
+
+        /* Requirement: button[type="submit"] */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            margin-top: 10px;
+        }
+
+        /* Requirement: button[disabled] */
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>📋 Register</h2>
+        <p>Create your account</p>
+    </div>
+
+    <div class="requirements">
+        <h4>Requirements:</h4>
+        <ul>
+            <li>Name: minimum 3 characters</li>
+            <li>Email: must contain @ and .</li>
+            <li>Password: minimum 8 characters</li>
+            <li>Passwords must match</li>
+        </ul>
+    </div>
+
+    <form id="register-form">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+            <span class="error-message error-name">Name must be at least 3 characters</span>
+            <div class="valid-icon">✓</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="email@example.com">
+            <span class="error-message error-email">Please enter valid email</span>
+            <div class="valid-icon">✓</div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Minimum 8 chars">
+            <span class="error-message error-password">Password must be at least 8 characters</span>
+            <div class="valid-icon">✓</div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="Repeat password">
+            <span class="error-message error-confirm">Passwords do not match</span>
+            <div class="valid-icon">✓</div>
+        </div>
+
+        <button type="submit" id="submit-btn" disabled>Register</button>
+    </form>
+</div>
+
+<script>
+    // JS Step 1: Select elements
+    const form = document.querySelector('#register-form');
+    const nameInput = form.querySelector('input[name="name"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    const passwordInput = form.querySelector('input[name="password"]');
+    const confirmInput = form.querySelector('input[name="confirm-password"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    const nameError = form.querySelector('.error-name');
+    const emailError = form.querySelector('.error-email');
+    const passwordError = form.querySelector('.error-password');
+    const confirmError = form.querySelector('.error-confirm');
+
+    // JS Step 2: Validation functions
+    function validateName(value) {
+        return value.trim().length >= 3;
+    }
+
+    function validateEmail(value) {
+        return value.includes('@') && value.includes('.');
+    }
+
+    function validatePassword(value) {
+        return value.length >= 8;
+    }
+
+    function validateConfirmPassword(pwd, confirm) {
+        return pwd === confirm && confirm.length > 0;
+    }
+
+    // JS Step 3: Check if form is valid
+    function isFormValid() {
+        return (
+            validateName(nameInput.value) &&
+            validateEmail(emailInput.value) &&
+            validatePassword(passwordInput.value) &&
+            validateConfirmPassword(passwordInput.value, confirmInput.value)
+        );
+    }
+
+    // JS Step 4: Update UI (Requirement: Update classes + messages)
+    function updateUI() {
+        // Name validation UI
+        if (nameInput.value.length > 0) {
+            if (validateName(nameInput.value)) {
+                nameInput.classList.remove('error');
+                nameInput.classList.add('valid');
+                nameError.classList.remove('show');
+            } else {
+                nameInput.classList.add('error');
+                nameInput.classList.remove('valid');
+                nameError.classList.add('show');
+            }
+        }
+
+        // Email validation UI
+        if (emailInput.value.length > 0) {
+            if (validateEmail(emailInput.value)) {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('valid');
+                emailError.classList.remove('show');
+            } else {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('valid');
+                emailError.classList.add('show');
+            }
+        }
+
+        // Password validation UI
+        if (passwordInput.value.length > 0) {
+            if (validatePassword(passwordInput.value)) {
+                passwordInput.classList.remove('error');
+                passwordInput.classList.add('valid');
+                passwordError.classList.remove('show');
+            } else {
+                passwordInput.classList.add('error');
+                passwordInput.classList.remove('valid');
+                passwordError.classList.add('show');
+            }
+        }
+
+        // Confirm password validation UI
+        if (confirmInput.value.length > 0) {
+            if (validateConfirmPassword(passwordInput.value, confirmInput.value)) {
+                confirmInput.classList.remove('error');
+                confirmInput.classList.add('valid');
+                confirmError.classList.remove('show');
+            } else {
+                confirmInput.classList.add('error');
+                confirmInput.classList.remove('valid');
+                confirmError.classList.add('show');
+            }
+        }
+
+        // Requirement: Enable/disable submit button
+        submitBtn.disabled = !isFormValid();
+    }
+
+    // JS Step 5: Event listeners (Requirement: 'input' event for real-time)
+    nameInput.addEventListener('input', updateUI);
+    emailInput.addEventListener('input', updateUI);
+    passwordInput.addEventListener('input', updateUI);
+    confirmInput.addEventListener('input', updateUI);
+
+    // JS Step 6: Form submit handler
+    form.addEventListener('submit', (event) => {
+        event.preventDefault(); // Requirement: preventDefault()
+        if (isFormValid()) {
+            alert('Form submitted successfully!');
+            form.reset();
+            // Reset UI states after submit
+            const inputs = form.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.classList.remove('valid', 'error');
+            });
+            const errors = form.querySelectorAll('.error-message');
+            errors.forEach(err => err.classList.remove('show'));
+            updateUI();
+        }
+    });
+
+    // Initial state
+    updateUI();
+</script>
+
+</body>
+</html>

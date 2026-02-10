@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Menu - Lab 07</title>
+    <style>
+        /* --- สไตล์พื้นฐาน --- */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        /* ส่วนหัว (Header) ตามรูป */
+        header {
+            background-color: #666; /* สีเทาเข้ม */
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 50px;
+        }
+
+        .logo { font-weight: bold; font-size: 1.1rem; }
+
+        /* การจัดกลุ่มเมนูใน Desktop */
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 5px;
+        }
+
+        /* ปุ่ม Toggle สีแดง */
+        #menu-toggle {
+            background-color: #ff5f5f; /* สีแดงส้ม */
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            order: 2; /* ให้ปุ่มอยู่หลังลิงก์ใน Desktop */
+        }
+
+        .hidden { display: none !important; } /* */
+
+        /* เนื้อหาหลัก */
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 5px solid #7b8de6; /* เส้นสีม่วงน้ำเงิน */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #7b8de6; margin-top: 0; }
+        p { color: #555; line-height: 1.6; }
+
+        /* --- สไตล์สำหรับมือถือ (Mobile @media 768px) --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .logo { margin-bottom: 10px; }
+
+            .nav-wrapper {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            /* ปุ่มสีแดงอยู่บนสุดในโหมดมือถือ */
+            #menu-toggle {
+                order: -1; 
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 0;
+            }
+
+            /* รายการเมนูอยู่ใต้ปุ่ม */
+            .menu-nav {
+                flex-direction: column;
+                width: 100%;
+                background-color: #555;
+                margin-top: 10px;
+            }
+
+            .menu-nav a {
+                padding: 15px 20px;
+                border-bottom: 1px solid #666;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">My Website</div>
+        
+        <div class="nav-wrapper">
+            <button id="menu-toggle">☰ Open Menu</button>
+            
+            <nav class="menu-nav hidden" id="main-nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Welcome to Our Website</h1>
+        <p>This is a demonstration of a responsive navigation menu that can be toggled on mobile devices. Click the Menu button to show or hide the navigation links.</p>
+        <p>The menu is hidden on mobile devices by default and appears when you click the toggle button. On larger screens, the menu is always visible.</p>
+        <p>Try resizing your browser window to see how the menu responds to different screen sizes.</p>
+    </main>
+
+    <script>
+        // 1. เลือก Element
+        const button = document.querySelector("#menu-toggle");
+        const nav = document.querySelector("#main-nav");
+
+        // 2. จัดการเหตุการณ์คลิกปุ่ม
+        button.addEventListener("click", () => {
+            // 3. สลับสถานะแสดง/ซ่อน
+            const isHidden = nav.classList.toggle("hidden");
+
+            // 4. เปลี่ยนข้อความบนปุ่ม
+            if (isHidden) {
+                button.innerHTML = "☰ Open Menu";
+            } else {
+                button.innerHTML = "✕ Close Menu";
+            }
+        });
+
+        // 5. ปิดเมนูเมื่อคลิก Link
+        const links = document.querySelectorAll(".menu-nav a");
+        links.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth <= 768) {
+                    nav.classList.add("hidden");
+                    button.innerHTML = "☰ Open Menu";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
